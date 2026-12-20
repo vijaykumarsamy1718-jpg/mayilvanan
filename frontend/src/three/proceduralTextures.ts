@@ -378,8 +378,8 @@ export function loadSharpPortraitTexture(
     const sw = isPortraitSource ? img.width : Math.round(img.width * 0.84);
     const sh = isPortraitSource ? Math.round(img.height * 0.85) : img.height;
 
-    // Keep full native resolution (up to 2048px) so there is zero low-res scaling blur
-    const scale = Math.min(1, 2048 / Math.max(sw, sh));
+    // Cap at 1024px for fast canvas processing & WebGL texture upload while staying crisp
+    const scale = Math.min(1, 1024 / Math.max(sw, sh));
     const outW = Math.max(1, Math.round(sw * scale));
     const outH = Math.max(1, Math.round(sh * scale));
 
