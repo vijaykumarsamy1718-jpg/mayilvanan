@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", "Noto Sans Tamil", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Tamil", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --canvas: #060710;
+  --surface-glass: rgba(11, 13, 24, 0.84);
+  --surface-elevated: rgba(16, 19, 34, 0.9);
+  --border-hairline: rgba(255, 255, 255, 0.1);
+  --accent-purple: #8B5CF6;
+  --accent-blue: #3B82F6;
+  --accent-orange: #F97316;
+}
+
+@layer base {
+  html {
+    background-color: var(--canvas);
+    color: #F4F6FB;
+    font-family: var(--font-sans);
+    letter-spacing: 0.01em;
+    scroll-padding-top: 5.25rem;
+    overscroll-behavior-y: none;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #8B5CF6;
+    outline-offset: 2px;
+  }
+}
+
+/* Vivid, high-contrast full-spectrum cosmic gradient for hero centerpiece title */
+.text-cosmic-gradient {
+  color: #38BDF8;
+  background-image: linear-gradient(
+    94deg,
+    #38BDF8 0%,
+    #818CF8 26%,
+    #E879F9 52%,
+    #FB7185 76%,
+    #FBBF24 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 2px 12px rgba(4, 5, 14, 0.95));
+}
+
+/* Cool luminous sky-cyan to soft lavender title accent */
+.text-title-cyan {
+  color: #7DD3FC;
+  background-image: linear-gradient(
+    92deg,
+    #E0F2FE 0%,
+    #7DD3FC 45%,
+    #A78BFA 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 2px 10px rgba(4, 5, 14, 0.95));
+}
+
+/* Warm luminous gold-coral-violet title accent */
+.text-title-sunset {
+  color: #FDE68A;
+  background-image: linear-gradient(
+    92deg,
+    #FDE68A 0%,
+    #FB923C 45%,
+    #F472B6 82%,
+    #C084FC 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 2px 10px rgba(4, 5, 14, 0.95));
+}
+
+/* Balanced colorful gradient for section headings — crisp and readable over dark scrims */
+.text-section-colorful {
+  color: #F8FAFC;
+  background-image: linear-gradient(
+    94deg,
+    #F8FAFC 0%,
+    #7DD3FC 38%,
+    #C084FC 72%,
+    #FDBA74 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 2px 12px rgba(4, 5, 14, 0.95));
+}
+
+/* Luminous primary CTA matching studio palette */
+.btn-cosmic-primary {
+  background: linear-gradient(95deg, #F97316 0%, #7C3AED 52%, #2563EB 100%);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.16) inset,
+    0 10px 28px -8px rgba(124, 58, 237, 0.55),
+    0 6px 20px -10px rgba(249, 115, 22, 0.5);
+}
+
+.btn-cosmic-primary:hover {
+  filter: brightness(1.08);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.24) inset,
+    0 12px 32px -6px rgba(124, 58, 237, 0.7),
+    0 8px 24px -8px rgba(249, 115, 22, 0.62);
+}
+
+/* Deep obsidian optical-glass card surface: shields foreground typography cleanly from bright 3D lights & smoke behind */
+.glass-panel-3d {
+  background:
+    radial-gradient(110% 80% at 0% 0%, rgba(96, 165, 250, 0.08) 0%, rgba(96, 165, 250, 0) 52%),
+    linear-gradient(160deg, rgba(10, 12, 24, 0.94) 0%, rgba(6, 8, 17, 0.97) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 1px 0 0 rgba(147, 197, 253, 0.09),
+    0 22px 48px -24px rgba(0, 0, 0, 0.95);
+}
+
+.glass-panel-3d:hover {
+  border-color: rgba(147, 197, 253, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 1px 0 0 rgba(147, 197, 253, 0.16),
+    0 24px 52px -22px rgba(37, 99, 235, 0.28);
+}
+
+/* Calm protective scrim for reading-focused sections so 3D visuals stay subtle in depth without disturbing text */
+.scene-section-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(6, 7, 16, 0.72) 0%,
+    rgba(6, 7, 16, 0.84) 100%
+  );
+}
+
+/* Stage-preserving scrim for 3D showcase sections (#services, #projects): upper 3D panels stay crisp, lower content gets dark separation */
+.scene-stage-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(6, 7, 16, 0.14) 0%,
+    rgba(6, 7, 16, 0.56) 36%,
+    rgba(6, 7, 16, 0.86) 100%
+  );
+}
+
+/* Strong local text backdrop & shadow for headings sitting directly over the 3D scene */
+.heading-clarity {
+  text-shadow: 0 2px 22px rgba(4, 5, 12, 0.98), 0 1px 4px rgba(4, 5, 12, 1);
+}
+
+.js-reveal {
+  backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
