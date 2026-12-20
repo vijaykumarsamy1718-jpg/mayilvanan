@@ -60,7 +60,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     >
       {/* Focused left editorial dark backdrop so text stays 100% legible over smoke/stars without dimming center-right portrait */}
       <div
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 hidden lg:block"
         style={{
           background:
             'linear-gradient(96deg, rgba(6,7,16,0.95) 0%, rgba(6,7,16,0.88) 28%, rgba(6,7,16,0.48) 44%, rgba(6,7,16,0) 60%)',
