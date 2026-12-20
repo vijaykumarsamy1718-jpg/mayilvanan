@@ -598,6 +598,7 @@ export const UniverseCanvas3D: React.FC<UniverseCanvas3DProps> = ({
     // =========================================================================
     const servicesGroup = new THREE.Group();
     servicesGroup.position.set(8.8, 0.15, -12.6);
+    servicesGroup.scale.setScalar(isMobile ? 0.62 : 1);
     scene.add(servicesGroup);
 
     const servicePanelSpecs = [
@@ -954,6 +955,7 @@ export const UniverseCanvas3D: React.FC<UniverseCanvas3DProps> = ({
       const nextW = window.innerWidth;
       const nextH = window.innerHeight;
       baseFov = computeBaseFov(nextW, nextH);
+      servicesGroup.scale.setScalar(nextW < 768 ? 0.62 : 1);
       camera.aspect = nextW / nextH;
       camera.fov = baseFov;
       camera.updateProjectionMatrix();
