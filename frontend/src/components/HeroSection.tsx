@@ -56,7 +56,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     <section
       id="top"
       data-scene="0"
-      className="relative min-h-[100svh] pt-24 pb-20 md:pt-28 md:pb-20 flex flex-col justify-between overflow-hidden"
+      className="relative min-h-[100svh] pt-20 pb-10 md:pt-28 md:pb-20 flex flex-col justify-between overflow-hidden"
     >
       {/* Focused left editorial dark backdrop so text stays 100% legible over smoke/stars without dimming center-right portrait */}
       <div
@@ -68,15 +68,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         aria-hidden="true"
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full my-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 w-full my-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-6 items-center">
           {/* Left Column: High-Contrast Editorial Typography */}
           <div className="lg:col-span-4 heading-clarity">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-              className="flex items-center gap-3 mb-4"
+              className="flex items-center gap-2.5 sm:gap-3 mb-2.5 sm:mb-4"
             >
               <span
                 className="w-8 h-[2px] bg-[#FB923C] shrink-0"
@@ -91,8 +91,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.28, delay: 0.03, ease: [0.16, 1, 0.3, 1] }}
-              className="font-display font-bold tracking-[-0.025em] leading-[1.08] mb-4"
-              style={{ fontSize: 'clamp(1.85rem, 3.05vw, 2.75rem)' }}
+              className="font-display font-bold tracking-[-0.025em] leading-[1.08] mb-2.5 sm:mb-4"
+              style={{ fontSize: 'clamp(1.6rem, 3.05vw, 2.75rem)' }}
             >
               <span className="block w-fit text-title-cyan">{UI_COPY.hero.line1[lang]}</span>
               <span className="block w-fit text-cosmic-gradient py-0.5">
@@ -105,7 +105,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.26, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-              className="text-xs sm:text-sm font-medium tracking-wide text-[#E2E8F0] mb-3.5"
+              className="text-xs sm:text-sm font-medium tracking-wide text-[#E2E8F0] mb-2 sm:mb-3.5"
             >
               {UI_COPY.hero.subline[lang]}
             </motion.p>
@@ -114,7 +114,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.26, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed max-w-sm mb-6"
+              className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed max-w-sm mb-4 sm:mb-6"
             >
               {UI_COPY.hero.description[lang]}
             </motion.p>
@@ -148,8 +148,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           {/* Expanded Center Window (Cols 5-9): Open Viewport Framing the 3D Portrait, Neon Halo & Planet */}
           <div className="hidden lg:block lg:col-span-5 min-h-[420px]" aria-hidden="true" />
 
-          {/* Right Column: High-Contrast Obsidian Quick-Panels */}
-          <div className="lg:col-span-3 flex flex-col gap-3.5">
+          {/* Right Column: High-Contrast Obsidian Quick-Panels (2x2 compact grid on mobile, stacked on desktop) */}
+          <div className="lg:col-span-3 grid grid-cols-2 lg:grid-cols-1 gap-2 sm:gap-3 lg:gap-3.5">
             {UI_COPY.floatingPanels.map((panel, index) => {
               const theme = PANEL_THEMES[index % PANEL_THEMES.length];
               const Icon = theme.icon;
@@ -172,18 +172,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     ease: [0.16, 1, 0.3, 1],
                   }}
                   whileHover={{ x: -6, scale: 1.02 }}
-                  className={`glass-panel-3d relative overflow-hidden group w-full px-4 py-3.5 rounded-xl flex items-center gap-3.5 text-left transition-all duration-200 cursor-pointer ${theme.hoverBorder}`}
+                  className={`glass-panel-3d relative overflow-hidden group w-full px-2.5 py-2.5 sm:px-4 sm:py-3.5 rounded-xl flex items-center gap-2.5 sm:gap-3.5 text-left transition-all duration-200 cursor-pointer ${theme.hoverBorder}`}
                 >
                   <div
-                    className={`w-10 h-10 rounded-lg border flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105 ${theme.iconBg}`}
+                    className={`w-8 h-8 sm:w-10 sm:h-10 rounded-lg border flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105 ${theme.iconBg}`}
                   >
-                    <Icon className={`w-5 h-5 ${theme.iconColor}`} aria-hidden="true" />
+                    <Icon className={`w-4 h-4 sm:w-5 sm:h-5 ${theme.iconColor}`} aria-hidden="true" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <span className="block font-display text-sm font-semibold text-[#F8FAFC] group-hover:text-white truncate">
+                    <span className="block font-display text-xs sm:text-sm font-semibold text-[#F8FAFC] group-hover:text-white truncate">
                       {panel.title[lang]}
                     </span>
-                    <span className="block text-[11px] text-[#9BA3B8] truncate">
+                    <span className="block text-[10px] sm:text-[11px] text-[#9BA3B8] truncate">
                       {subtitleList[index % subtitleList.length]}
                     </span>
                   </div>
@@ -195,8 +195,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       </div>
 
       {/* Bottom Capability Strip + Scroll Exploration Prompt */}
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full pt-8">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-3 py-4 border-t border-white/[0.1] heading-clarity mb-5">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 w-full pt-4 sm:pt-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-3 gap-y-1.5 sm:gap-x-6 sm:gap-y-3 py-2.5 sm:py-4 border-t border-white/[0.1] heading-clarity mb-3 sm:mb-5">
           {[
             { num: '01', label: 'Interactive 3D Storytelling' },
             { num: '02', label: 'Responsive Mobile-First UI' },
