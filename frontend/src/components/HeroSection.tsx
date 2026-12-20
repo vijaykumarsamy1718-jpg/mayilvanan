@@ -71,7 +71,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 w-full my-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-6 items-center">
           {/* Left Column: High-Contrast Editorial Typography */}
-          <div className="lg:col-span-4 heading-clarity">
+          <div className="lg:col-span-4 heading-clarity bg-[#060710]/72 backdrop-blur-[3px] border border-white/[0.06] rounded-2xl p-3.5 sm:p-4 lg:bg-transparent lg:backdrop-blur-none lg:border-0 lg:rounded-none lg:p-0">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
