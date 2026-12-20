@@ -78,8 +78,8 @@ export const Navbar: React.FC<NavbarProps> = ({
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-colors duration-200 ${
         scrolled
-          ? 'bg-[#060710]/94 border-b border-white/[0.09]'
-          : 'bg-[#060710]/72 border-b border-white/[0.04]'
+          ? 'bg-[#060710]/45 border-b border-white/[0.08]'
+          : 'bg-[#060710]/25 border-b border-white/[0.04]'
       }`}
     >
       {/* Scroll progress bar matching Purple + Electric Blue + Orange palette */}

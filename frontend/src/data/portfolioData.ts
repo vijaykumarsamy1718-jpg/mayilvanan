@@ -129,12 +129,12 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'custom-web-apps',
     number: '03',
-    title: 'Custom Web Applications',
+    title: 'App Development',
     summary:
-      'Scalable, bespoke web applications, client portals, booking systems, and dashboards tailored strictly to your unique business logic and workflows.',
+      'Scalable web and mobile applications, client portals, booking systems, and dashboards tailored strictly to your unique business logic and workflows.',
     outcome: 'Dependable software crafted to streamline operations and accelerate growth.',
     deliverables: [
-      'Custom React & TypeScript frontend systems',
+      'Cross-platform mobile & React/TypeScript web apps',
       'Authentication, roles & database modeling',
       'API integrations & interactive dashboards',
     ],
