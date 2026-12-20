@@ -276,7 +276,12 @@ export const UniverseCanvas3D: React.FC<UniverseCanvas3DProps> = ({
     scene.environment = envTarget.texture;
     pmremGenerator.dispose();
 
-    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 145);
+    const computeBaseFov = (w: number, h: number) => {
+      const aspect = w / Math.max(1, h);
+      return aspect < 1 ? Math.min(72, 42 + (1 - aspect) * 46) : 42;
+    };
+    let baseFov = computeBaseFov(width, height);
+    const camera = new THREE.PerspectiveCamera(baseFov, width / height, 0.1, 145);
     camera.position.copy(CAMERA_KEYFRAMES[0].pos);
     _camPos.copy(CAMERA_KEYFRAMES[0].pos);
     _camLook.copy(CAMERA_KEYFRAMES[0].look);
@@ -948,7 +953,9 @@ export const UniverseCanvas3D: React.FC<UniverseCanvas3DProps> = ({
     const handleResize = () => {
       const nextW = window.innerWidth;
       const nextH = window.innerHeight;
+      baseFov = computeBaseFov(nextW, nextH);
       camera.aspect = nextW / nextH;
+      camera.fov = baseFov;
       camera.updateProjectionMatrix();
       renderer.setPixelRatio(computePixelRatio());
       renderer.setSize(nextW, nextH);
@@ -1085,7 +1092,7 @@ export const UniverseCanvas3D: React.FC<UniverseCanvas3DProps> = ({
         8.5,
         delta
       );
-      const targetFov = reducedMotion ? 42 : 42 + (smoothVel / 3200) * 2.8;
+      const targetFov = reducedMotion ? baseFov : baseFov + (smoothVel / 3200) * 2.8;
       if (Math.abs(targetFov - currentFov) > 0.01) {
         currentFov = THREE.MathUtils.damp(currentFov, targetFov, 8.5, delta);
         camera.fov = currentFov;
