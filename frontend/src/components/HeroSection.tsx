@@ -56,7 +56,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     <section
       id="top"
       data-scene="0"
-      className="relative min-h-[100svh] pt-[460px] sm:pt-[500px] pb-10 lg:pt-28 lg:pb-20 flex flex-col justify-between overflow-hidden"
+      className="relative min-h-[100svh] pt-[380px] sm:pt-[420px] pb-10 lg:pt-28 lg:pb-20 flex flex-col justify-between overflow-hidden"
     >
       {/* Focused left editorial dark backdrop so text stays 100% legible over smoke/stars without dimming center-right portrait */}
       <div

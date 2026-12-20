@@ -509,7 +509,7 @@ export const UniverseCanvas3D: React.FC<UniverseCanvas3DProps> = ({
       fog: false,
     });
     const portraitMesh = new THREE.Mesh(portraitGeo, portraitMat);
-    portraitMesh.position.set(1.15, -0.22, 0.3);
+    portraitMesh.position.set(isMobile ? 0 : 1.15, isMobile ? 1.85 : -0.22, 0.3);
     portraitMesh.scale.set(6.9, 4.65, 1);
     portraitMesh.renderOrder = 3;
     introGroup.add(portraitMesh);
