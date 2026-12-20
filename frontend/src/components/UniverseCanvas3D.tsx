@@ -241,8 +241,8 @@ export const UniverseCanvas3D: React.FC<UniverseCanvas3DProps> = ({
 
     const computePixelRatio = () => {
       if (isSoftwareGl) return 1;
-      // Preserve crisp Retina clarity on desktop & mobile without excessive GPU fill cost
-      const cap = window.innerWidth < 768 ? 1.75 : 2.0;
+      // Cap pixel ratio at 1.5 to keep GPU fill rate fast and smooth on high-DPI displays
+      const cap = 1.5;
       return Math.min(window.devicePixelRatio || 1, cap);
     };
 
@@ -255,7 +255,7 @@ export const UniverseCanvas3D: React.FC<UniverseCanvas3DProps> = ({
     renderer.setPixelRatio(computePixelRatio());
     renderer.setSize(width, height);
     renderer.shadowMap.enabled = !isSoftwareGl && !isMobile;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.setClearColor(0x060710, 1);
 
     renderer.domElement.style.display = 'block';
