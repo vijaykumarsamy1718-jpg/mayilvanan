@@ -366,6 +366,8 @@ export function loadSharpPortraitTexture(
   let cancelled = false;
   const img = new Image();
   img.crossOrigin = 'anonymous';
+  img.fetchPriority = 'high';
+  img.decoding = 'async';
   img.onload = () => {
     if (cancelled) return;
 

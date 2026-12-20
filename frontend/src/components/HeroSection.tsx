@@ -73,7 +73,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           {/* Left Column: High-Contrast Editorial Typography */}
           <div className="lg:col-span-4 heading-clarity">
             <motion.div
-              initial={{ opacity: 0, y: 12 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
               className="flex items-center gap-2.5 sm:gap-3 mb-2.5 sm:mb-4"
@@ -88,7 +88,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </motion.div>
 
             <motion.h1
-              initial={{ opacity: 0, y: 16 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.28, delay: 0.03, ease: [0.16, 1, 0.3, 1] }}
               className="font-display font-bold tracking-[-0.025em] leading-[1.08] mb-2.5 sm:mb-4"
@@ -121,7 +121,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
             {/* Primary & Secondary CTAs */}
             <motion.div
-              initial={{ opacity: 0, y: 12 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.26, delay: 0.11, ease: [0.16, 1, 0.3, 1] }}
               className="flex flex-wrap items-center gap-3"

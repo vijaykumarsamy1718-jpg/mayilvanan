@@ -14,7 +14,7 @@ import { TestimonialsAndFaqSection } from './components/TestimonialsAndFaqSectio
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { SceneChapterDock } from './components/SceneChapterDock';
-import type { UniverseScrollState } from './components/UniverseCanvas3D';
+import UniverseCanvas3D, { type UniverseScrollState } from './components/UniverseCanvas3D';
 import {
   CONTACT_CONFIG,
   SAMPLE_PROJECTS,
@@ -26,7 +26,6 @@ import type { Language } from './data/bilingualCopy';
 import { applyProjectOrHomeSeo } from './utils/seo';
 import { fetchProjects, fetchServices } from './api/portfolioApi';
 
-const UniverseCanvas3D = lazy(() => import('./components/UniverseCanvas3D'));
 const ProjectOutputPage = lazy(() =>
   import('./components/ProjectOutputPage').then((m) => ({
     default: m.ProjectOutputPage,
@@ -443,10 +442,21 @@ export default function App() {
         Skip to main content
       </a>
 
-      {/* Persistent Lazy-Loaded 4-Scene Three.js 3D Universe Background */}
-      <Suspense fallback={null}>
-        <UniverseCanvas3D scrollStateRef={scrollStateRef} />
-      </Suspense>
+      {/* Instant Hero Portrait Backdrop for immediate LCP before WebGL initializes */}
+      <img
+        src="/assets/optimized/hero-portrait.webp"
+        alt=""
+        aria-hidden="true"
+        loading="eager"
+        fetchPriority="high"
+        decoding="sync"
+        width={1280}
+        height={720}
+        className="pointer-events-none fixed inset-0 z-0 h-full w-full object-cover object-center opacity-75"
+      />
+
+      {/* Persistent 4-Scene Three.js 3D Universe Background */}
+      <UniverseCanvas3D scrollStateRef={scrollStateRef} />
 
       <Navbar
         lang={lang}
