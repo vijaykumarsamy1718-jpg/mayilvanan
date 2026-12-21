@@ -333,12 +333,12 @@ export function createServicePanelTexture(
   // Crisp Title
   ctx.fillStyle = '#FFFFFF';
   ctx.font = '700 66px sans-serif';
-  ctx.fillText(title, 68, 250);
+  ctx.fillText(title, 68, 250, 888);
 
   // Crisp Subtitle
   ctx.fillStyle = '#E2E8F0';
   ctx.font = '400 38px sans-serif';
-  ctx.fillText(subtitle, 68, 344);
+  ctx.fillText(subtitle, 68, 344, 888);
 
   // Luminous underline bar
   ctx.fillStyle = accentHex;
