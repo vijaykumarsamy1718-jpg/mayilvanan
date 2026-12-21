@@ -311,19 +311,27 @@ export function createServicePanelTexture(
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, w, h);
 
-  // Crisp luminous outer border
+  // Crisp luminous rounded neon outer border
   const border = ctx.createLinearGradient(0, 0, w, h);
   border.addColorStop(0, accentHex);
-  border.addColorStop(0.5, '#A855F7');
-  border.addColorStop(1, '#FB923C');
+  border.addColorStop(0.55, '#A855F7');
+  border.addColorStop(1, accentHex);
+  ctx.save();
+  ctx.shadowColor = accentHex;
+  ctx.shadowBlur = 24;
   ctx.strokeStyle = border;
-  ctx.lineWidth = 10;
-  ctx.strokeRect(8, 8, w - 16, h - 16);
+  ctx.lineWidth = 8;
+  ctx.beginPath();
+  ctx.roundRect(10, 10, w - 20, h - 20, 36);
+  ctx.stroke();
+  ctx.restore();
 
   // Sharp inner white Fresnel highlight edge
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
   ctx.lineWidth = 2;
-  ctx.strokeRect(20, 20, w - 40, h - 40);
+  ctx.beginPath();
+  ctx.roundRect(18, 18, w - 36, h - 36, 28);
+  ctx.stroke();
 
   // Subtle diagonal glass sheen
   const sheen = ctx.createLinearGradient(0, 0, 1024, 512);
