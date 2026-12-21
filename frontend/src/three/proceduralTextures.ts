@@ -371,8 +371,8 @@ export function createServicePanelTexture(
     ctx.fillText(line, 68, titleStartY + i * 64, textMaxW);
   });
 
-  // Crisp Subtitle
-  ctx.fillStyle = '#E2E8F0';
+  // Crisp Subtitle (high-contrast for glass readability)
+  ctx.fillStyle = '#F1F5F9';
   ctx.font = '400 32px sans-serif';
   const subY = lines.length > 1 ? 344 : 324;
   ctx.fillText(subtitle, 68, subY, textMaxW);
