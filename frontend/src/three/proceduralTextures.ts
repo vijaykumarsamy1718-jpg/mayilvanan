@@ -325,10 +325,28 @@ export function createServicePanelTexture(
   ctx.lineWidth = 2;
   ctx.strokeRect(20, 20, w - 40, h - 40);
 
-  // Crisp Service Index
+  // Subtle diagonal glass sheen
+  const sheen = ctx.createLinearGradient(0, 0, 1024, 512);
+  sheen.addColorStop(0, 'rgba(255, 255, 255, 0.08)');
+  sheen.addColorStop(0.45, 'rgba(255, 255, 255, 0.01)');
+  sheen.addColorStop(1, 'rgba(255, 255, 255, 0)');
+  ctx.fillStyle = sheen;
+  ctx.fillRect(0, 0, 1024, 512);
+
+  // Crisp Service Index Pill Badge
+  const badgeText = `SERVICE ${indexLabel}`;
+  ctx.font = '600 28px monospace';
+  const badgeW = ctx.measureText(badgeText).width + 36;
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+  ctx.strokeStyle = accentHex;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(68, 76, badgeW, 50, 25);
+  ctx.fill();
+  ctx.stroke();
+
   ctx.fillStyle = accentHex;
-  ctx.font = '600 36px monospace';
-  ctx.fillText(`SERVICE ${indexLabel}`, 68, 118);
+  ctx.fillText(badgeText, 86, 111);
 
   // Crisp Title (auto-scale font size so long titles stay proportional without horizontal squishing)
   ctx.fillStyle = '#FFFFFF';
