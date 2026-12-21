@@ -604,8 +604,8 @@ export const UniverseCanvas3D: React.FC<UniverseCanvas3DProps> = ({
     const servicePanelSpecs = [
       {
         idx: '01',
-        title: 'Web & MERN Stack',
-        sub: 'Fast full-stack websites & APIs',
+        title: 'Web Development & Web Design',
+        sub: 'Fast full-stack websites & modern UI',
         accent: '#60A5FA',
         edgeHex: 0x60a5fa,
         pos: [-2.6, 1.25, 1.15],
@@ -613,8 +613,8 @@ export const UniverseCanvas3D: React.FC<UniverseCanvas3DProps> = ({
       },
       {
         idx: '02',
-        title: 'E-Commerce Stores',
-        sub: 'High-converting online storefronts',
+        title: 'App Development',
+        sub: 'Scalable web & mobile applications',
         accent: '#FB923C',
         edgeHex: 0xfb923c,
         pos: [1.55, 1.15, -0.15],
