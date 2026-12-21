@@ -394,7 +394,28 @@ export function createServicePanelTexture(
   // Right-side glowing illustration per service
   drawServiceIllustration(ctx, indexLabel, accentHex);
 
-  return finalizeCrispTexture(canvas, maxAnisotropy);
+  const texture = finalizeCrispTexture(canvas, maxAnisotropy);
+
+  const illustrationUrls: Record<string, string> = {
+    '02': '/assets/services/service-02-app.jpg',
+    '03': '/assets/services/service-03-social.jpg',
+    '04': '/assets/services/service-04-uiux.jpg',
+  };
+  const imgUrl = illustrationUrls[indexLabel];
+  if (imgUrl) {
+    const illuImg = new Image();
+    illuImg.crossOrigin = 'anonymous';
+    illuImg.onload = () => {
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      ctx.drawImage(illuImg, 650, 76, 336, 360);
+      ctx.restore();
+      texture.needsUpdate = true;
+    };
+    illuImg.src = imgUrl;
+  }
+
+  return texture;
 }
 
 function drawServiceIllustration(
