@@ -348,27 +348,210 @@ export function createServicePanelTexture(
   ctx.fillStyle = accentHex;
   ctx.fillText(badgeText, 86, 111);
 
-  // Crisp Title (auto-scale font size so long titles stay proportional without horizontal squishing)
+  // Crisp Title (wrap onto 2 lines if needed, keeping left column clear of right-side illustration)
+  const textMaxW = 600;
   ctx.fillStyle = '#FFFFFF';
-  let titleFontSize = 66;
-  ctx.font = `700 ${titleFontSize}px sans-serif`;
-  const titleWidth = ctx.measureText(title).width;
-  if (titleWidth > 888) {
-    titleFontSize = Math.max(40, Math.floor((66 * 888) / titleWidth));
-    ctx.font = `700 ${titleFontSize}px sans-serif`;
+  ctx.font = '700 56px sans-serif';
+  const words = title.split(' ');
+  const lines: string[] = [];
+  let currentLine = '';
+  for (const word of words) {
+    const testLine = currentLine ? `${currentLine} ${word}` : word;
+    if (ctx.measureText(testLine).width > textMaxW && currentLine) {
+      lines.push(currentLine);
+      currentLine = word;
+    } else {
+      currentLine = testLine;
+    }
   }
-  ctx.fillText(title, 68, 250, 888);
+  if (currentLine) lines.push(currentLine);
+
+  const titleStartY = lines.length > 1 ? 205 : 235;
+  lines.slice(0, 2).forEach((line, i) => {
+    ctx.fillText(line, 68, titleStartY + i * 64, textMaxW);
+  });
 
   // Crisp Subtitle
   ctx.fillStyle = '#E2E8F0';
-  ctx.font = '400 38px sans-serif';
-  ctx.fillText(subtitle, 68, 344, 888);
+  ctx.font = '400 32px sans-serif';
+  const subY = lines.length > 1 ? 344 : 324;
+  ctx.fillText(subtitle, 68, subY, textMaxW);
 
   // Luminous underline bar
   ctx.fillStyle = accentHex;
-  ctx.fillRect(68, 412, 220, 7);
+  ctx.beginPath();
+  ctx.roundRect(68, 408, 190, 8, 4);
+  ctx.fill();
+
+  // Right-side glowing illustration per service
+  drawServiceIllustration(ctx, indexLabel, accentHex);
 
   return finalizeCrispTexture(canvas, maxAnisotropy);
+}
+
+function drawServiceIllustration(
+  ctx: CanvasRenderingContext2D,
+  indexLabel: string,
+  accentHex: string
+): void {
+  ctx.save();
+  ctx.shadowColor = accentHex;
+  ctx.shadowBlur = 24;
+
+  // Soft radial glow behind illustration
+  const glow = ctx.createRadialGradient(840, 260, 10, 840, 260, 150);
+  glow.addColorStop(0, 'rgba(255, 255, 255, 0.16)');
+  glow.addColorStop(0.5, 'rgba(96, 165, 250, 0.08)');
+  glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(680, 100, 320, 320);
+
+  ctx.strokeStyle = '#E2E8F0';
+  ctx.lineWidth = 4;
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+
+  if (indexLabel === '01') {
+    // Laptop with </> code icon
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+    ctx.beginPath();
+    ctx.roundRect(735, 165, 200, 135, 12);
+    ctx.fill();
+    ctx.strokeStyle = accentHex;
+    ctx.stroke();
+
+    // Screen inner
+    ctx.fillStyle = 'rgba(30, 41, 59, 0.9)';
+    ctx.fillRect(749, 179, 172, 107);
+
+    // </> symbol
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '700 44px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('</>', 835, 246);
+    ctx.textAlign = 'left';
+
+    // Laptop base
+    ctx.fillStyle = 'rgba(148, 163, 184, 0.35)';
+    ctx.beginPath();
+    ctx.moveTo(710, 304);
+    ctx.lineTo(960, 304);
+    ctx.lineTo(942, 326);
+    ctx.lineTo(728, 326);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = accentHex;
+    ctx.stroke();
+  } else if (indexLabel === '02') {
+    // Dual Smartphones
+    // Back phone
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+    ctx.strokeStyle = '#A855F7';
+    ctx.beginPath();
+    ctx.roundRect(845, 165, 92, 165, 16);
+    ctx.fill();
+    ctx.stroke();
+
+    // Front phone
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.96)';
+    ctx.strokeStyle = accentHex;
+    ctx.beginPath();
+    ctx.roundRect(755, 145, 102, 188, 18);
+    ctx.fill();
+    ctx.stroke();
+
+    // App grid dots on front phone
+    ctx.fillStyle = accentHex;
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 2; c++) {
+        ctx.beginPath();
+        ctx.roundRect(776 + c * 34, 185 + r * 34, 24, 24, 6);
+        ctx.fill();
+      }
+    }
+  } else if (indexLabel === '03') {
+    // Growth chart bars + upward arrow
+    const bars = [48, 78, 112, 148];
+    bars.forEach((h, i) => {
+      ctx.fillStyle = i === 3 ? accentHex : 'rgba(168, 85, 247, 0.55)';
+      ctx.beginPath();
+      ctx.roundRect(735 + i * 48, 330 - h, 32, h, 6);
+      ctx.fill();
+    });
+
+    // Upward trend arrow
+    ctx.strokeStyle = '#38BDF8';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(735, 250);
+    ctx.lineTo(800, 210);
+    ctx.lineTo(845, 225);
+    ctx.lineTo(915, 155);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(890, 155);
+    ctx.lineTo(915, 155);
+    ctx.lineTo(915, 180);
+    ctx.stroke();
+  } else {
+    // UI/UX Design Window with Aa + image card + cursor
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+    ctx.strokeStyle = accentHex;
+    ctx.beginPath();
+    ctx.roundRect(725, 155, 225, 165, 14);
+    ctx.fill();
+    ctx.stroke();
+
+    // Top window dots
+    ctx.fillStyle = '#38BDF8';
+    ctx.beginPath();
+    ctx.arc(748, 174, 5, 0, Math.PI * 2);
+    ctx.arc(766, 174, 5, 0, Math.PI * 2);
+    ctx.arc(784, 174, 5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Aa box
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.2)';
+    ctx.strokeStyle = '#38BDF8';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(745, 200, 78, 62, 10);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '700 32px sans-serif';
+    ctx.fillText('Aa', 762, 242);
+
+    // Image preview box
+    ctx.fillStyle = 'rgba(168, 85, 247, 0.25)';
+    ctx.strokeStyle = '#A855F7';
+    ctx.beginPath();
+    ctx.roundRect(838, 200, 92, 62, 10);
+    ctx.fill();
+    ctx.stroke();
+
+    // Color swatches
+    const swatches = ['#60A5FA', '#FB923C', '#A855F7'];
+    swatches.forEach((col, i) => {
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.roundRect(745 + i * 26, 276, 20, 20, 5);
+      ctx.fill();
+    });
+
+    // Cursor
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath();
+    ctx.moveTo(895, 275);
+    ctx.lineTo(895, 325);
+    ctx.lineTo(910, 312);
+    ctx.lineTo(926, 320);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  ctx.restore();
 }
 
 export interface PortraitTextureResult {
