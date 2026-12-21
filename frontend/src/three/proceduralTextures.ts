@@ -330,9 +330,15 @@ export function createServicePanelTexture(
   ctx.font = '600 36px monospace';
   ctx.fillText(`SERVICE ${indexLabel}`, 68, 118);
 
-  // Crisp Title
+  // Crisp Title (auto-scale font size so long titles stay proportional without horizontal squishing)
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = '700 66px sans-serif';
+  let titleFontSize = 66;
+  ctx.font = `700 ${titleFontSize}px sans-serif`;
+  const titleWidth = ctx.measureText(title).width;
+  if (titleWidth > 888) {
+    titleFontSize = Math.max(40, Math.floor((66 * 888) / titleWidth));
+    ctx.font = `700 ${titleFontSize}px sans-serif`;
+  }
   ctx.fillText(title, 68, 250, 888);
 
   // Crisp Subtitle
