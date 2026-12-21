@@ -598,7 +598,7 @@ export const UniverseCanvas3D: React.FC<UniverseCanvas3DProps> = ({
     // =========================================================================
     const servicesGroup = new THREE.Group();
     servicesGroup.position.set(8.8, 0.15, -12.6);
-    servicesGroup.scale.setScalar(isMobile ? 0.62 : 1);
+    servicesGroup.scale.setScalar(isMobile ? 0.56 : 0.85);
     scene.add(servicesGroup);
 
     const servicePanelSpecs = [
