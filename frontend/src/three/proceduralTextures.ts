@@ -305,11 +305,21 @@ export function createServicePanelTexture(
   ctx.fillRect(0, 0, w, h);
 
   // Subtle corner accent light bloom
-  const glow = ctx.createRadialGradient(890, 96, 12, 890, 96, 360);
-  glow.addColorStop(0, `${accentHex}66`);
+  const glow = ctx.createRadialGradient(890, 96, 12, 890, 96, 380);
+  glow.addColorStop(0, `${accentHex}77`);
   glow.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, w, h);
+
+  // Subtle premium dot-matrix pattern on the right side
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+  for (let gx = 700; gx <= 950; gx += 28) {
+    for (let gy = 80; gy <= 420; gy += 28) {
+      ctx.beginPath();
+      ctx.arc(gx, gy, 1.6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
 
   // Crisp luminous rounded neon outer border
   const border = ctx.createLinearGradient(0, 0, w, h);
