@@ -616,7 +616,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     </MagneticButton>
 
                     <span className="text-xs text-[#9BA3B8]">
-                      No obligation · Direct response within 1 business day
+                      No obligation · Direct response within 1 business day ·{' '}
+                      <a
+                        href="/privacy.html"
+                        className="text-[#CBD5E1] hover:text-white underline decoration-white/25 underline-offset-4"
+                      >
+                        Privacy Policy
+                      </a>
                     </span>
                   </div>
                 </form>

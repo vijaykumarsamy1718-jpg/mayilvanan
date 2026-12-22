@@ -136,6 +136,20 @@ export const Footer: React.FC<FooterProps> = ({
           <p>
             © {currentYear} {CONTACT_CONFIG.brandName}. All rights reserved.
           </p>
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href="/privacy.html"
+              className="hover:text-[#F4F6FB] transition-colors underline decoration-white/20 underline-offset-4"
+            >
+              Privacy Policy
+            </a>
+            <a
+              href="/terms.html"
+              className="hover:text-[#F4F6FB] transition-colors underline decoration-white/20 underline-offset-4"
+            >
+              Terms &amp; Conditions
+            </a>
+          </div>
           <p>
             Sample project concepts are clearly marked and shown for capability
             demonstration.
