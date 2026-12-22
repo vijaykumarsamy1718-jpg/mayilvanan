@@ -204,6 +204,61 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
             );
           })}
         </div>
+
+        {/* How It Works — 4-Step Process */}
+        <div className="mt-14 pt-12 border-t border-white/[0.08]">
+          <div className="mb-8">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#FB923C] mb-2">
+              How It Works
+            </p>
+            <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#F4F6FB]">
+              Simple 4-step process from idea to launch
+            </h3>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              {
+                step: '01',
+                title: 'Free Discovery',
+                desc: 'A quick WhatsApp chat or call to clarify your goals, pages, and timeline—no obligation.',
+                color: 'text-[#60A5FA]',
+              },
+              {
+                step: '02',
+                title: 'Scope & Design',
+                desc: 'Clear roadmap, fixed pricing, and visual direction approved before development begins.',
+                color: 'text-[#A855F7]',
+              },
+              {
+                step: '03',
+                title: 'Build & Previews',
+                desc: 'Fast, mobile-first coding with live preview links so you can review progress early.',
+                color: 'text-[#38BDF8]',
+              },
+              {
+                step: '04',
+                title: 'Launch & Support',
+                desc: 'Smooth deployment, SEO setup, speed checks, and post-launch care included.',
+                color: 'text-[#FB923C]',
+              },
+            ].map((item) => (
+              <div
+                key={item.step}
+                className="glass-panel-3d rounded-xl p-5 border border-white/[0.08] flex flex-col gap-2"
+              >
+                <span className={`font-mono text-xs font-bold tracking-wider ${item.color}`}>
+                  STEP {item.step}
+                </span>
+                <h4 className="font-display text-base font-semibold text-[#F4F6FB]">
+                  {item.title}
+                </h4>
+                <p className="text-sm text-[#B4BDD3] leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
