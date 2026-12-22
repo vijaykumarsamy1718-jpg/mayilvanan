@@ -87,35 +87,65 @@ export const TestimonialsAndFaqSection: React.FC<
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {CLIENT_STORIES.map((story) => (
-              <article
-                key={story.number}
-                className="glass-panel-3d p-7 rounded-2xl border border-white/[0.14] flex flex-col justify-between js-reveal"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-3 text-xs text-[#9BA3B8] mb-5">
-                    <span className={`font-mono font-bold tabular-nums ${story.accent}`}>
-                      {story.number} — {story.client}
-                    </span>
+            {CLIENT_STORIES.map((story, idx) => {
+              const barGradient =
+                idx === 0
+                  ? 'from-[#60A5FA] via-[#818CF8] to-transparent'
+                  : idx === 1
+                    ? 'from-[#FB923C] via-[#F472B6] to-transparent'
+                    : 'from-[#38BDF8] via-[#22D3EE] to-transparent';
+              const hoverBorder =
+                idx === 0
+                  ? 'hover:border-[#60A5FA]/50 hover:shadow-[0_18px_48px_-16px_rgba(96,165,250,0.35)]'
+                  : idx === 1
+                    ? 'hover:border-[#FB923C]/50 hover:shadow-[0_18px_48px_-16px_rgba(251,146,60,0.35)]'
+                    : 'hover:border-[#38BDF8]/50 hover:shadow-[0_18px_48px_-16px_rgba(56,189,248,0.35)]';
+              return (
+                <article
+                  key={story.number}
+                  className={`relative overflow-hidden glass-panel-3d p-7 rounded-2xl border border-white/[0.14] ${hoverBorder} transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between js-reveal`}
+                >
+                  <span
+                    className={`pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r ${barGradient}`}
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <div className="flex items-center justify-between gap-3 mb-5">
+                      <span
+                        className={`inline-flex items-center px-3 py-1 rounded-full bg-white/[0.06] border border-white/[0.12] font-mono text-[11px] font-bold tracking-wider ${story.accent}`}
+                      >
+                        {story.number} — {story.client}
+                      </span>
+                      <span
+                        className={`font-serif text-3xl leading-none opacity-40 ${story.accent}`}
+                        aria-hidden="true"
+                      >
+                        &ldquo;
+                      </span>
+                    </div>
+
+                    <h3 className="font-display text-xl font-semibold text-[#F4F6FB] mb-3">
+                      {story.experience}
+                    </h3>
+                    <p className="text-sm text-[#D6DEEC] leading-relaxed">
+                      &ldquo;{story.quote}&rdquo;
+                    </p>
                   </div>
 
-                  <h3 className="font-display text-lg font-semibold text-[#F4F6FB] mb-3">
-                    {story.experience}
-                  </h3>
-                  <p className="text-sm text-[#CBD5E1] leading-relaxed">
-                    &ldquo;{story.quote}&rdquo;
-                  </p>
-                </div>
-
-                <div className="mt-7 pt-4 border-t border-white/[0.08] text-xs font-medium text-[#93C5FD]">
-                  <span className="text-[#9BA3B8]">Outcome: </span>
-                  {story.outcome}
-                </div>
-              </article>
-            ))}
+                  <div className="mt-7 pt-4 border-t border-white/[0.08]">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9BA3B8] mb-2">
+                      Outcome
+                    </p>
+                    <p className={`text-xs font-medium leading-relaxed ${story.accent}`}>
+                      {story.outcome}
+                    </p>
+                  </div>
+                </article>
+              );
+            })}
           </div>
 
-          <p className="mt-10 text-center font-display text-lg sm:text-xl font-semibold text-[#F4F6FB] tracking-tight">
+          <p className="mt-12 text-center font-display text-lg sm:text-2xl font-semibold tracking-tight text-cosmic-gradient">
             Designed for Impact. Built for People.
           </p>
         </div>
