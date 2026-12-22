@@ -259,6 +259,62 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
             ))}
           </div>
         </div>
+
+        {/* Case Study Metrics, Client Brands & Free Consultation Offer */}
+        <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div className="lg:col-span-7 glass-panel-3d rounded-xl p-6 border border-white/[0.08]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#60A5FA] mb-3">
+              Case Study Results
+            </p>
+            <div className="grid grid-cols-3 gap-4 mb-5">
+              <div>
+                <p className="font-display text-2xl sm:text-3xl font-bold text-[#F4F6FB]">2.4×</p>
+                <p className="text-xs text-[#B4BDD3] mt-1">Avg. lead conversion lift</p>
+              </div>
+              <div>
+                <p className="font-display text-2xl sm:text-3xl font-bold text-[#F4F6FB]">&lt;1.2s</p>
+                <p className="text-xs text-[#B4BDD3] mt-1">Mobile load time target</p>
+              </div>
+              <div>
+                <p className="font-display text-2xl sm:text-3xl font-bold text-[#F4F6FB]">38%</p>
+                <p className="text-xs text-[#B4BDD3] mt-1">Higher mobile inquiry rate</p>
+              </div>
+            </div>
+            <div className="pt-4 border-t border-white/[0.08]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9BA3B8] mb-2.5">
+                Featured Brands &amp; Builds
+              </p>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-display font-semibold text-[#CBD5E1]/90">
+                <span>VoraEclat</span>
+                <span>Vortex SaaS</span>
+                <span>Studio Aura</span>
+                <span>Velvet Brew</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 glass-panel-3d rounded-xl p-6 border border-[#FB923C]/30 flex flex-col justify-between gap-4">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#FB923C] mb-2">
+                Free Offer
+              </p>
+              <h4 className="font-display text-xl font-bold text-[#F4F6FB] mb-2">
+                Free Website Audit &amp; Consultation
+              </h4>
+              <p className="text-sm text-[#B4BDD3] leading-relaxed">
+                Get a quick, no-obligation review of your current site&apos;s speed, mobile UX, and conversion gaps—plus a clear action plan.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onSelectService('Free Website Audit & Consultation')}
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-gradient-to-r from-[#F97316] to-[#3B82F6] hover:opacity-95 rounded-lg transition-opacity cursor-pointer"
+            >
+              <span>Book Free Consultation</span>
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
       </div>
     </section>
   );
