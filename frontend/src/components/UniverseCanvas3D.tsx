@@ -597,8 +597,8 @@ export const UniverseCanvas3D: React.FC<UniverseCanvas3DProps> = ({
     // 5. SCENE 02 – FLOATING 3D OPTICAL-GLASS SERVICE PANELS (1024x512 Crisp)
     // =========================================================================
     const servicesGroup = new THREE.Group();
-    servicesGroup.position.set(8.8, 0.15, -12.6);
-    servicesGroup.scale.setScalar(isMobile ? 0.56 : 0.85);
+    servicesGroup.position.set(8.8, -0.25, -12.6);
+    servicesGroup.scale.setScalar(isMobile ? 0.56 : 0.82);
     scene.add(servicesGroup);
 
     const servicePanelSpecs = [
