@@ -85,11 +85,11 @@ export const CONTACT_CONFIG = {
   brandName: 'Mayilvanan.V',
   email: 'mayilvanan.v@gmail.com',
   // Replace with your real business WhatsApp number in international format (no + or spaces)
-  whatsappNumber: '15550192834',
-  whatsappDisplay: '+1 (555) 019-2834',
+  whatsappNumber: '918778939300',
+  whatsappDisplay: '+91 87789 39300',
   availability: 'Accepting new web development projects for Q1 & Q2',
   responseTime: 'Direct reply within 1 business day',
-  location: 'Working remotely with businesses worldwide',
+  location: 'Erode, Tamil Nadu, India (Available worldwide)',
 };
 
 export const ABOUT_IMAGE = {

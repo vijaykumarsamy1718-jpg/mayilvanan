@@ -278,20 +278,37 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   Prefer a quick chat before writing a full brief? Reach me directly on
                   WhatsApp to discuss scope, timeline, or estimates.
                 </p>
-                <a
-                  href={directWhatsAppHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2.5 px-5 py-3 text-sm font-semibold text-[#042412] bg-[#25D366] hover:bg-[#1EBE5D] rounded-lg shadow-[0_8px_24px_-6px_rgba(37,211,102,0.5)] transition-all whitespace-nowrap shrink-0"
-                >
-                  <WhatsAppIcon className="w-4 h-4" />
-                  <span>{UI_COPY.contact.whatsappBtn[lang]}</span>
-                </a>
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={directWhatsAppHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2.5 px-5 py-3 text-sm font-semibold text-[#042412] bg-[#25D366] hover:bg-[#1EBE5D] rounded-lg shadow-[0_8px_24px_-6px_rgba(37,211,102,0.5)] transition-all whitespace-nowrap shrink-0"
+                  >
+                    <WhatsAppIcon className="w-4 h-4" />
+                    <span>{UI_COPY.contact.whatsappBtn[lang]}</span>
+                  </a>
+                  <a
+                    href={`tel:+${CONTACT_CONFIG.whatsappNumber}`}
+                    className="inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-[#F4F6FB] bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.14] rounded-lg transition-all whitespace-nowrap shrink-0"
+                  >
+                    <span>Call {CONTACT_CONFIG.whatsappDisplay}</span>
+                  </a>
+                </div>
               </div>
 
               <div className="pt-5 border-t border-white/[0.08] text-xs text-[#9BA3B8] space-y-1.5">
                 <p>{CONTACT_CONFIG.availability}</p>
-                <p>{CONTACT_CONFIG.location}</p>
+                <p>
+                  <a
+                    href="https://maps.google.com/?q=Erode,+Tamil+Nadu,+India"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[#F4F6FB] underline decoration-white/20 underline-offset-4 transition-colors"
+                  >
+                    {CONTACT_CONFIG.location}
+                  </a>
+                </p>
               </div>
             </div>
           </div>
