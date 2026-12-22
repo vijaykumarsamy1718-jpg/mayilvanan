@@ -288,49 +288,48 @@ export function createServicePanelTexture(
   canvas.height = h;
   const ctx = canvas.getContext('2d')!;
 
-  // High-contrast deep cosmic glass core for crisp text readability
+  // Rich, luminous tinted cosmic glass core
   const bg = ctx.createLinearGradient(0, 0, w, h);
-  bg.addColorStop(0, 'rgba(14, 18, 44, 0.94)');
-  bg.addColorStop(0.5, 'rgba(20, 17, 52, 0.92)');
-  bg.addColorStop(1, 'rgba(32, 18, 58, 0.94)');
+  bg.addColorStop(0, `${accentHex}55`);
+  bg.addColorStop(0.38, 'rgba(22, 26, 68, 0.92)');
+  bg.addColorStop(0.75, 'rgba(34, 22, 78, 0.92)');
+  bg.addColorStop(1, `${accentHex}66`);
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, w, h);
 
-  // Specular glass highlight diagonally across top-left corner
-  const glassSheen = ctx.createLinearGradient(0, 0, w * 0.55, h * 0.75);
-  glassSheen.addColorStop(0, 'rgba(255, 255, 255, 0.16)');
-  glassSheen.addColorStop(0.4, 'rgba(255, 255, 255, 0.03)');
+  // Bright specular glass highlight diagonally across top-left corner
+  const glassSheen = ctx.createLinearGradient(0, 0, w * 0.65, h * 0.8);
+  glassSheen.addColorStop(0, 'rgba(255, 255, 255, 0.28)');
+  glassSheen.addColorStop(0.35, 'rgba(255, 255, 255, 0.08)');
   glassSheen.addColorStop(1, 'rgba(255, 255, 255, 0)');
   ctx.fillStyle = glassSheen;
   ctx.fillRect(0, 0, w, h);
 
-  // Subtle corner accent light bloom
-  const glow = ctx.createRadialGradient(890, 96, 12, 890, 96, 380);
-  glow.addColorStop(0, `${accentHex}77`);
+  // Vibrant dual accent light blooms (top-right & bottom-left)
+  const glow = ctx.createRadialGradient(860, 140, 18, 860, 140, 440);
+  glow.addColorStop(0, `${accentHex}CC`);
+  glow.addColorStop(0.45, `${accentHex}44`);
   glow.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, w, h);
 
-  // Subtle premium dot-matrix pattern on the right side
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
-  for (let gx = 700; gx <= 950; gx += 28) {
-    for (let gy = 80; gy <= 420; gy += 28) {
-      ctx.beginPath();
-      ctx.arc(gx, gy, 1.6, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
+  const glowBL = ctx.createRadialGradient(140, 440, 10, 140, 440, 320);
+  glowBL.addColorStop(0, `${accentHex}66`);
+  glowBL.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = glowBL;
+  ctx.fillRect(0, 0, w, h);
 
-  // Crisp luminous rounded neon outer border
+  // Crisp luminous rounded neon outer border with strong glow
   const border = ctx.createLinearGradient(0, 0, w, h);
-  border.addColorStop(0, accentHex);
-  border.addColorStop(0.55, '#A855F7');
-  border.addColorStop(1, accentHex);
+  border.addColorStop(0, '#FFFFFF');
+  border.addColorStop(0.25, accentHex);
+  border.addColorStop(0.75, '#C084FC');
+  border.addColorStop(1, '#FFFFFF');
   ctx.save();
   ctx.shadowColor = accentHex;
-  ctx.shadowBlur = 24;
+  ctx.shadowBlur = 36;
   ctx.strokeStyle = border;
-  ctx.lineWidth = 8;
+  ctx.lineWidth = 10;
   ctx.beginPath();
   ctx.roundRect(10, 10, w - 20, h - 20, 36);
   ctx.stroke();
