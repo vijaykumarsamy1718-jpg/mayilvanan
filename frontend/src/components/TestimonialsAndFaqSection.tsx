@@ -1,7 +1,37 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown, ArrowUpRight } from 'lucide-react';
-import { FAQ_ITEMS, TESTIMONIAL_PLACEHOLDERS } from '../data/portfolioData';
+import { FAQ_ITEMS } from '../data/portfolioData';
+
+const CLIENT_STORIES = [
+  {
+    number: '01',
+    client: 'PVB TEMPLE',
+    experience: 'Temple Website Experience',
+    quote:
+      "Having our own website has made a wonderful difference to our temple's reach. With both Tamil and English options, we can connect with devotees across Tamil Nadu and people from other countries. The creative design and attractive presentation have helped us showcase our temple beautifully and attract more visitors. The overall experience exceeded our expectations. We are truly happy with the result!",
+    outcome: 'Wider Reach · Better Visibility · More Visitor Engagement',
+    accent: 'text-[#60A5FA]',
+  },
+  {
+    number: '02',
+    client: 'WORKCLERK',
+    experience: 'Kids E-Commerce Experience',
+    quote:
+      "Our website has given our kids' shopping brand a professional online presence. Customers can easily explore our products, browse categories, and shop conveniently. It has opened up new opportunities to reach parents beyond our local market and showcase our collections to a wider audience. The design is creative, attractive, and exactly the kind of shopping experience we wanted.",
+    outcome: 'Online Brand Presence · Easier Shopping · Wider Customer Reach',
+    accent: 'text-[#FB923C]',
+  },
+  {
+    number: '03',
+    client: "THE WORLD'S LAST DROP",
+    experience: 'Water Reminder App Experience',
+    quote:
+      "Using The World's Last Drop has made a positive difference in my daily routine. I used to forget to drink enough water, but the timely reminders help me stay consistent throughout the day. Tracking my water intake has become much easier, and I feel better about maintaining my hydration habits. It has been a simple yet valuable addition to my everyday life.",
+    outcome: 'Better Hydration Habits · Daily Consistency · Improved Well-being',
+    accent: 'text-[#38BDF8]',
+  },
+];
 
 interface TestimonialsAndFaqSectionProps {
   onStartProject: () => void;
@@ -18,7 +48,7 @@ export const TestimonialsAndFaqSection: React.FC<
 
   return (
     <>
-      {/* Section 8: Testimonials (Strictly Honest, Clearly Labelled Placeholders) */}
+      {/* Section 8: Client Stories */}
       <section
         id="testimonials"
         className="relative py-24 md:py-32 border-t border-white/[0.08]"
@@ -32,17 +62,17 @@ export const TestimonialsAndFaqSection: React.FC<
             <div className="max-w-2xl">
               <div className="flex items-center gap-3 mb-3">
                 <span className="w-7 h-[2px] bg-[#A855F7]" aria-hidden="true" />
-                <p className="text-sm font-medium text-[#C084FC]">
-                  Client Testimonials
+                <p className="text-sm font-medium uppercase tracking-wider text-[#C084FC]">
+                  Client Stories
                 </p>
               </div>
               <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-section-colorful leading-[1.14] mb-4">
-                Verified client stories, published only with real attribution.
+                Real Projects. Meaningful Digital Experiences.
               </h2>
               <p className="text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
-                Every review slot below is intentionally marked as a placeholder. Rather
-                than displaying fabricated quotes, verified testimonials from real client
-                launches will be published here as engagements conclude.
+                Discover how thoughtfully designed digital solutions help businesses
+                connect with people, improve their online presence, and create better
+                experiences.
               </p>
             </div>
 
@@ -57,33 +87,37 @@ export const TestimonialsAndFaqSection: React.FC<
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {TESTIMONIAL_PLACEHOLDERS.map((slot) => (
-              <div
-                key={slot.slotNumber}
-                className="glass-panel-3d p-7 rounded-2xl !border-dashed !border-white/[0.26] flex flex-col justify-between js-reveal"
+            {CLIENT_STORIES.map((story) => (
+              <article
+                key={story.number}
+                className="glass-panel-3d p-7 rounded-2xl border border-white/[0.14] flex flex-col justify-between js-reveal"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3 text-xs text-[#9BA3B8] mb-5">
-                    <span className="font-mono tabular-nums text-[#FB923C]">
-                      Placeholder {slot.slotNumber}
+                    <span className={`font-mono font-bold tabular-nums ${story.accent}`}>
+                      {story.number} — {story.client}
                     </span>
-                    <span>{slot.projectType}</span>
                   </div>
 
                   <h3 className="font-display text-lg font-semibold text-[#F4F6FB] mb-3">
-                    {slot.placeholderHeadline}
+                    {story.experience}
                   </h3>
-                  <p className="text-sm text-[#B4BDD3] leading-relaxed">
-                    {slot.placeholderNote}
+                  <p className="text-sm text-[#CBD5E1] leading-relaxed">
+                    &ldquo;{story.quote}&rdquo;
                   </p>
                 </div>
 
-                <div className="mt-7 pt-4 border-t border-white/[0.08] text-xs text-[#8D97B0]">
-                  Client name, title &amp; verified outcome · Pending publication
+                <div className="mt-7 pt-4 border-t border-white/[0.08] text-xs font-medium text-[#93C5FD]">
+                  <span className="text-[#9BA3B8]">Outcome: </span>
+                  {story.outcome}
                 </div>
-              </div>
+              </article>
             ))}
           </div>
+
+          <p className="mt-10 text-center font-display text-lg sm:text-xl font-semibold text-[#F4F6FB] tracking-tight">
+            Designed for Impact. Built for People.
+          </p>
         </div>
       </section>
 
