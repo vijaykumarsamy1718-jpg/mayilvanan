@@ -412,19 +412,21 @@ function drawServiceIllustration(
   accentHex: string
 ): void {
   ctx.save();
+  // Crisp frosted-dark backing tile so every icon has maximum contrast
+  ctx.fillStyle = 'rgba(8, 12, 30, 0.78)';
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.roundRect(692, 118, 286, 260, 28);
+  ctx.fill();
+  ctx.stroke();
+
+  // Subtle sharp accent glow (kept low so lines stay crisp, never blurry)
   ctx.shadowColor = accentHex;
-  ctx.shadowBlur = 24;
+  ctx.shadowBlur = 6;
 
-  // Soft radial glow behind illustration
-  const glow = ctx.createRadialGradient(840, 260, 10, 840, 260, 150);
-  glow.addColorStop(0, 'rgba(255, 255, 255, 0.16)');
-  glow.addColorStop(0.5, 'rgba(96, 165, 250, 0.08)');
-  glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
-  ctx.fillStyle = glow;
-  ctx.fillRect(680, 100, 320, 320);
-
-  ctx.strokeStyle = '#E2E8F0';
-  ctx.lineWidth = 4;
+  ctx.strokeStyle = '#FFFFFF';
+  ctx.lineWidth = 5;
   ctx.lineJoin = 'round';
   ctx.lineCap = 'round';
 
