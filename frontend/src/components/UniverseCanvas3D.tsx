@@ -254,7 +254,7 @@ export const UniverseCanvas3D: React.FC<UniverseCanvas3DProps> = ({
     renderer.toneMappingExposure = 1.12;
     renderer.setPixelRatio(computePixelRatio());
     renderer.setSize(width, height);
-    renderer.shadowMap.enabled = !isSoftwareGl && !isMobile;
+    renderer.shadowMap.enabled = false;
     renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.setClearColor(0x060710, 1);
 
