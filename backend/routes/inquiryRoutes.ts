@@ -13,6 +13,18 @@ function rateLimitInquiries(
 ): void {
   const key = req.ip || 'unknown';
   const now = Date.now();
+
+  if (inquiryHits.size > 500) {
+    for (const [ip, timestamps] of inquiryHits) {
+      const valid = timestamps.filter((t) => now - t < WINDOW_MS);
+      if (valid.length === 0) {
+        inquiryHits.delete(ip);
+      } else {
+        inquiryHits.set(ip, valid);
+      }
+    }
+  }
+
   const recent = (inquiryHits.get(key) ?? []).filter(
     (timestamp) => now - timestamp < WINDOW_MS
   );

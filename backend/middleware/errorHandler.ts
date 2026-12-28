@@ -1,8 +1,8 @@
 import type { NextFunction, Request, Response } from 'express';
 
-export function notFoundApiHandler(req: Request, res: Response): void {
+export function notFoundApiHandler(_req: Request, res: Response): void {
   res.status(404).json({
-    error: `API endpoint not found: ${req.method} ${req.originalUrl}`,
+    error: 'API endpoint not found.',
   });
 }
 
