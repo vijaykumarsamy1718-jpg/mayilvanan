@@ -241,8 +241,8 @@ export const UniverseCanvas3D: React.FC<UniverseCanvas3DProps> = ({
 
     const computePixelRatio = () => {
       if (isSoftwareGl) return 1;
-      // Cap pixel ratio at 1.5 to keep GPU fill rate fast and smooth on high-DPI displays
-      const cap = 1.5;
+      // Cap pixel ratio at 1.15 (1 on mobile) for smooth 60fps scrolling on high-DPI displays
+      const cap = isMobile ? 1 : 1.15;
       return Math.min(window.devicePixelRatio || 1, cap);
     };
 
