@@ -231,7 +231,7 @@ export const UniverseCanvas3D: React.FC<UniverseCanvas3DProps> = ({
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({
-        antialias: !isSoftwareGl,
+        antialias: false,
         alpha: false,
         powerPreference: 'high-performance',
       });
