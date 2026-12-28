@@ -20,6 +20,7 @@ export async function connectDatabase(): Promise<boolean> {
   try {
     await mongoose.connect(uri, {
       serverSelectionTimeoutMS: 5000,
+      dbName: 'portfolio',
     });
     connected = true;
     console.info('[MongoDB] Connected successfully.');
